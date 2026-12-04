@@ -30,26 +30,26 @@ export default function Header() {
 
   const closeMobileMenu = () => setMobileMenuOpen(false)
 
-  const navLinkClass = "text-sm px-3 py-1.5 rounded-md transition-colors text-kumo-subtle"
-  const navLinkActiveClass = "text-sm font-medium px-3 py-1.5 rounded-md transition-colors text-kumo-default bg-kumo-tint"
+  const navLinkClass = "text-sm px-3.5 py-1.5 rounded-full transition-colors text-[#d7f5e3] hover:bg-white/12 hover:text-white"
+  const navLinkActiveClass = "text-sm font-semibold px-3.5 py-1.5 rounded-full transition-colors text-[#032012] bg-[#ffd700] shadow-sm"
 
   return (
     <header
       ref={headerRef}
-      className="app-header sticky top-0 z-50 backdrop-blur-md border-b border-kumo-line"
-      style={{
-        backgroundColor: 'color-mix(in srgb, var(--color-kumo-base) 80%, transparent)',
-      }}
+      className="app-header md-app-bar sticky top-0 z-50"
       >
+      <div aria-hidden="true" className="md-gold-ribbon h-1 w-full" />
       <div className="relative px-4 sm:px-6 h-14 flex items-center justify-between">
         <TopBarNotice />
         {/* Logo */}
         <div className="flex items-center gap-6">
-          <Link to="/" className="flex items-center gap-2">
-            <SiteLogo size={22} className="shrink-0">
-              <Hexagon size={22} className="text-kumo-brand" weight="bold" />
+          <Link to="/" className="flex items-center gap-2.5">
+            <SiteLogo size={24} className="shrink-0">
+              <span className="md-crest flex h-8 w-8 items-center justify-center rounded-xl">
+                <Hexagon size={17} className="text-[#ffd700]" weight="fill" />
+              </span>
             </SiteLogo>
-            <span className="text-base font-semibold tracking-tight text-kumo-default">
+            <span className="text-base font-bold tracking-tight text-white">
               {siteName}
             </span>
           </Link>

@@ -12,14 +12,14 @@ import {
 import { VendorDescription } from "@gadgets/workshop-shared/gatekeeper";
 
 const gradients = [
-  "from-[#4A154B] to-[#7C3085]",
-  "from-[#0052CC] to-[#2684FF]",
-  "from-[#5865F2] to-[#7983F5]",
-  "from-[#34A853] to-[#4285F4]",
-  "from-[#24292e] to-[#555]",
-  "from-[#E01E5A] to-[#ECB22E]",
-  "from-orange-600 to-red-600",
-  "from-emerald-600 to-teal-600",
+  "from-[#006b35] to-[#00c853]",
+  "from-[#b8860b] to-[#ffd700]",
+  "from-[#004d25] to-[#d4a017]",
+  "from-[#00796b] to-[#26a69a]",
+  "from-[#1b5e20] to-[#66bb6a]",
+  "from-[#9e7200] to-[#ffca28]",
+  "from-[#005c2e] to-[#00a854]",
+  "from-[#2e7d32] to-[#f5b800]",
 ];
 
 export function getGradient(id: string) {
@@ -118,26 +118,26 @@ export function BlueprintCard({
   const badges = uniqueBindingBadges(metadata.bindings);
 
   return (
-    <div className="themed-card-hover-shadow group relative isolate flex min-h-[150px] flex-col overflow-hidden rounded-2xl border border-kumo-line bg-kumo-base text-left transition-[border-color,transform,box-shadow] duration-150 ease-out hover:-translate-y-px hover:border-kumo-fill active:scale-[0.995]">
+    <div className="md-card group relative isolate flex min-h-[156px] flex-col overflow-hidden rounded-3xl text-left">
       {featured && (
         <Star
-          size={72}
+          size={76}
           weight="fill"
-          className="pointer-events-none absolute -right-4 -top-4 text-kumo-brand/10"
+          className="pointer-events-none absolute -right-4 -top-4 text-[#ffd700]/25 drop-shadow-[0_0_12px_rgba(255,215,0,0.4)]"
         />
       )}
       <Link
         to="/blueprint/$id"
         params={{ id }}
         aria-label={`Open blueprint ${metadata.title}`}
-        className="absolute inset-0 z-10 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kumo-brand"
+        className="absolute inset-0 z-10 rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-kumo-brand"
       />
       <div className="pointer-events-none relative z-20 flex flex-1 flex-col p-4">
         <div className="flex items-start gap-3">
           <div
-            className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br ${getGradient(id)}`}
+            className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[#ffd700]/70 bg-gradient-to-br shadow-md ${getGradient(id)}`}
           >
-            <Hexagon size={16} className="text-white/75" weight="bold" />
+            <Hexagon size={18} className="text-[#fff8dc]" weight="fill" />
           </div>
           <div className="min-w-0 flex-1">
             <p className="m-0 line-clamp-2 text-[15px] leading-5 font-medium tracking-[-0.25px] text-kumo-default">

@@ -34,16 +34,16 @@ export default function SidebarItem({
       {...linkProps}
       activeOptions={{ exact: !matchPrefix, includeSearch: false }}
       title={collapsed ? label : undefined}
-      className="group relative flex h-11 items-center gap-2.5 rounded-lg px-2.5 text-[14px] leading-5 transition-colors md:h-8 md:text-[13px] md:leading-[18px]"
-      activeProps={{ className: 'bg-kumo-fill font-medium text-kumo-strong' }}
-      inactiveProps={{ className: 'font-normal text-kumo-default hover:bg-kumo-tint' }}
+      className="press group relative flex h-11 items-center gap-2.5 rounded-full px-3 text-[14px] leading-5 transition-all duration-200 md:h-9 md:text-[13px] md:leading-[18px]"
+      activeProps={{ className: 'md-nav-pill-active' }}
+      inactiveProps={{ className: 'md-nav-pill-inactive font-medium text-kumo-default' }}
     >
       {({ isActive }) => (
         <>
           <span
             className={[
-              'flex h-5 w-5 shrink-0 items-center justify-center transition-colors',
-              isActive ? 'text-kumo-brand' : 'text-kumo-subtle group-hover:text-kumo-default',
+              'md-nav-icon flex h-5 w-5 shrink-0 items-center justify-center transition-colors',
+              isActive ? 'text-[#ffe57f]' : 'text-kumo-brand group-hover:text-kumo-default',
             ].join(' ')}
           >
             {icon}
@@ -51,7 +51,7 @@ export default function SidebarItem({
           {!collapsed && (
             <>
               <span className="min-w-0 flex-1 truncate">{label}</span>
-              {trailing && <span className="shrink-0 text-kumo-inactive">{trailing}</span>}
+              {trailing && <span className={isActive ? 'shrink-0 text-[#ffe57f]' : 'shrink-0 text-kumo-inactive'}>{trailing}</span>}
             </>
           )}
         </>

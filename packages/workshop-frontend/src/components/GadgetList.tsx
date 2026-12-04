@@ -85,14 +85,14 @@ function AppRow({
     <Link
       to="/workspace/$id"
       params={{ id: gadget.id }}
-      className="group flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 transition-colors duration-150 ease-out hover:bg-kumo-tint"
+      className="md-card group my-1.5 flex cursor-pointer items-center gap-3.5 rounded-2xl px-3.5 py-3"
       onClick={(e) => {
         // Prevent navigation when renaming or clicking the menu
         if (isRenaming) e.preventDefault()
       }}
     >
-      {/* Neutral monogram */}
-      <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-kumo-fill text-[12px] font-medium text-kumo-subtle">
+      {/* Emerald & Gold monogram medallion */}
+      <div className="md-icon-medallion flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl text-[12px] font-bold tracking-wide">
         {initials(gadget.title)}
       </div>
 

@@ -2,15 +2,15 @@ import { Button, Input, InputArea } from '@cloudflare/kumo'
 import type { ComponentProps, ReactNode } from 'react'
 
 const buttonBaseClassName =
-  'inline-flex cursor-pointer items-center justify-center rounded-lg text-[13px] leading-[18px] font-medium tracking-[-0.25px] transition-[background-color,color,opacity,transform] duration-150 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:active:scale-100'
+  'inline-flex cursor-pointer items-center justify-center rounded-full text-[13px] leading-[18px] font-semibold tracking-[0.01em] transition-[background-color,color,opacity,transform,box-shadow] duration-200 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:active:scale-100'
 
 const buttonToneClassNames = {
   primary:
-    '!h-9 bg-kumo-contrast px-3 text-kumo-inverse enabled:hover:bg-kumo-strong disabled:opacity-50',
+    'md-fab !h-9 px-4 text-white disabled:opacity-50',
   secondary:
-    '!h-8 border border-kumo-line bg-kumo-base px-3 text-kumo-default enabled:hover:bg-kumo-elevated disabled:opacity-40',
+    '!h-8 border border-[color-mix(in_srgb,var(--color-md-gold)_45%,var(--color-kumo-line))] bg-kumo-control px-3.5 text-kumo-default shadow-sm enabled:hover:bg-kumo-tint enabled:hover:border-[var(--color-md-gold)] disabled:opacity-40',
   danger:
-    '!h-8 bg-kumo-danger px-3 text-white enabled:hover:opacity-90 disabled:opacity-50',
+    '!h-8 bg-kumo-danger px-3.5 text-white shadow-sm enabled:hover:opacity-90 disabled:opacity-50',
 } as const
 
 type WorkshopButtonTone = keyof typeof buttonToneClassNames
@@ -54,7 +54,7 @@ export function WorkshopIconButton({
   ...props
 }: WorkshopIconButtonProps) {
   const toneClassName = tone === 'primary'
-    ? 'bg-kumo-contrast text-kumo-inverse enabled:hover:bg-kumo-strong enabled:hover:text-kumo-inverse'
+    ? 'md-fab text-white'
     : danger
       ? 'text-kumo-subtle enabled:hover:bg-kumo-danger-tint enabled:hover:text-kumo-danger'
       : 'text-kumo-subtle enabled:hover:bg-kumo-tint enabled:hover:text-kumo-default'
@@ -65,7 +65,7 @@ export function WorkshopIconButton({
       {...props}
       variant={variant}
       shape="square"
-      className={`!flex !h-8 !w-8 shrink-0 cursor-pointer items-center justify-center rounded-md !p-0 transition-[background-color,color,opacity,transform] duration-150 ease-out active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 ${toneClassName} ${className}`}
+      className={`!flex !h-8 !w-8 shrink-0 cursor-pointer items-center justify-center rounded-full !p-0 transition-[background-color,color,opacity,transform,box-shadow] duration-200 ease-out active:scale-[0.95] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 ${toneClassName} ${className}`}
     >
       {children}
     </Button>

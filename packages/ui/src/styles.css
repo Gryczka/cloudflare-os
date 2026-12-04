@@ -28,42 +28,25 @@
 @custom-variant motion-safe (&:where(:root:not([data-motion="off"]) *));
 
 :root {
-  /* The app backdrop behind the content card. */
-  --color-kumo-canvas: light-dark(#fafafa, oklch(18% 0 0));
-  /* The content card, and everything raised to it: buttons, menus, tooltips, header bubbles. */
-  --color-kumo-base: light-dark(#fff, oklch(22% 0 0));
-  /* A field let into a card: between the two, nearer the canvas. */
-  --color-kumo-elevated: light-dark(#fbfbfb, oklch(19% 0 0));
-  /* Inputs sit on the card as its own surface. */
-  --color-kumo-control: light-dark(#fff, oklch(22% 0 0));
+  /* Emerald & Gold Material Design 3 surfaces for shared UI components. */
+  --color-kumo-canvas: light-dark(#e9f7ee, #04150d);
+  --color-kumo-base: light-dark(#ffffff, #0a2b1c);
+  --color-kumo-elevated: light-dark(#f2fbf5, #082417);
+  --color-kumo-control: light-dark(#ffffff, #0a2d1d);
 
-  /* Translucent so edges adapt to the surface beneath. `line` outlines controls (buttons, inputs,
-     popovers); `hairline` is the quieter structure (table dividers, checkbox and switch edges).
-     Kept as two tokens so they can be tuned apart. Dark is a little stronger than light: on dark
-     a white edge laid over the canvas comes out no lighter than the card it outlines, so at the
-     light theme's 4% a card would lose its edge. */
-  --color-kumo-line: light-dark(oklch(0% 0 0 / 0.04), oklch(100% 0 0 / 0.07));
-  --color-kumo-hairline: light-dark(oklch(0% 0 0 / 0.04), oklch(100% 0 0 / 0.07));
+  --color-kumo-line: light-dark(rgba(0, 104, 52, 0.16), rgba(255, 215, 0, 0.2));
+  --color-kumo-hairline: light-dark(rgba(212, 160, 23, 0.28), rgba(255, 215, 0, 0.24));
 
-  /* Translucent, like the borders, so it reads on any surface. */
-  --color-kumo-fill: light-dark(oklch(0% 0 0 / 0.04), oklch(100% 0 0 / 0.04));
-  /* The fill laid over the card, made opaque: hovered buttons, menu items, a side pane's surface.
-     On the card the two look the same, in both themes. */
-  --color-kumo-tint: light-dark(oklch(97% 0 0), oklch(25.9% 0 0));
+  --color-kumo-fill: light-dark(rgba(0, 135, 68, 0.08), rgba(0, 200, 83, 0.14));
+  --color-kumo-tint: light-dark(#d9f2e2, #103c26);
 
-  /* What is drawn in the page's opposite: in light a near black that is softer than Kumo's, which
-     is all but black. */
-  --color-kumo-contrast: light-dark(#222, oklch(98.5% 0 0));
-  /* The primary button, and a menu opening out of one: Kumo's near black, deeper than the rest of
-     what is in contrast, so the one action a surface asks for stands out. Flipped in dark with it. */
-  --color-primary: light-dark(oklch(8.5% 0 0), oklch(98.5% 0 0));
+  --color-kumo-contrast: light-dark(#005c2e, #ffd54f);
+  --color-primary: light-dark(#008744, #00c853);
 
-  /* The primary colour is the logo's orange (#FF5C2E). Kumo ships blue for the fill and hover and a
-     different orange for brand text, so all three are set. It is the same in dark, where Kumo would
-     darken it: an unread dot matches the logo beside it. */
-  --color-kumo-brand: #ff5c2e;
-  --color-kumo-brand-hover: color-mix(in oklch, #ff5c2e, black 15%);
-  --text-color-kumo-brand: #ff5c2e;
+  /* Brand primary is Material Emerald with Gold highlights. */
+  --color-kumo-brand: #008744;
+  --color-kumo-brand-hover: color-mix(in oklch, #008744, black 15%);
+  --text-color-kumo-brand: light-dark(#007a3d, #ffd54f);
 }
 
 /* A switch is the light one in dark too: its thumb is raised, and so the lightest part, on or off,

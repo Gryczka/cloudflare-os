@@ -64,7 +64,7 @@ const SUGGESTIONS: TaskSuggestion[] = [
   },
 ]
 
-// One row, shared by every suggestion so the list reads as one kind of offer.
+// Elevated Material Design 3 Suggestion Card with Emerald & Gold icon medallion.
 function SuggestionRow({
   icon,
   label,
@@ -81,18 +81,24 @@ function SuggestionRow({
       <button
         type="button"
         onClick={onClick}
-        className="press group flex w-full cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-left transition-colors hover:bg-kumo-tint"
+        className="md-card press group flex w-full cursor-pointer items-center gap-3.5 rounded-2xl px-4 py-3 text-left"
       >
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-kumo-fill text-kumo-subtle transition-colors group-hover:text-kumo-default">
+        <span className="md-icon-medallion flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105">
           {icon}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13px] leading-[18px] font-medium tracking-[-0.25px] text-kumo-default">
+          <span className="block truncate text-[14px] leading-5 font-semibold tracking-[-0.1px] text-kumo-default group-hover:text-kumo-brand">
             {label}
           </span>
-          <span className="block truncate text-[12px] leading-4 tracking-[-0.2px] text-kumo-subtle">
+          <span className="block truncate text-[12px] leading-4 text-kumo-subtle">
             {description}
           </span>
+        </span>
+        <span
+          aria-hidden="true"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--color-md-gold-container)] text-[13px] font-bold text-[var(--color-md-gold-deep)] transition-transform duration-200 group-hover:translate-x-0.5"
+        >
+          →
         </span>
       </button>
     </li>
@@ -122,15 +128,16 @@ export default function HomeTaskSuggestions({
   const visible = useMemo(pickSuggestions, [])
 
   return (
-    <section aria-label="Example tasks" className="flex flex-col gap-1">
-      <h3 className="px-1 pb-1 text-[12px] font-medium uppercase tracking-[0.06em] text-kumo-inactive">
+    <section aria-label="Example tasks" className="flex flex-col gap-2.5">
+      <h3 className="flex items-center gap-2 px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--color-md-gold-deep)] dark:text-[#ffd54f]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-md-gold)]" />
         Get started
       </h3>
-      <ul className="flex flex-col gap-0.5">
+      <ul className="flex flex-col gap-2.5">
         {visible.map((suggestion) => (
           <SuggestionRow
             key={suggestion.id}
-            icon={<suggestion.icon size={16} />}
+            icon={<suggestion.icon size={18} weight="bold" />}
             label={suggestion.label}
             description={suggestion.description}
             onClick={() => onPick(suggestion.prompt)}

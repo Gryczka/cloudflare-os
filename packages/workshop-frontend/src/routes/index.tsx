@@ -173,57 +173,62 @@ export function HomePageContent({ prompt }: HomeSearch) {
   );
 
   return (
-    // Flat enterprise treatment: no mesh, no watermark hexagon, no prompt-glow. The AppShell's
-    // <main> already supplies a faint dotted grid as the page background.
-    <div className="relative isolate flex min-h-full w-full flex-col items-center justify-start px-4 pb-16 pt-10 sm:px-8 sm:pt-16 lg:pt-24">
+    <div className="relative isolate flex min-h-full w-full flex-col items-center justify-start px-4 pb-16 pt-10 sm:px-8 sm:pt-14 lg:pt-20">
       <UpdateAvailableNotice />
-      {/* The brand hex mesh, restored and de-warmed for the new system: a gentle perspective hex
-          grid receding upward. Masked to fade out before the composer so it stays a quiet backdrop. */}
+      {/* Animated Emerald & Liquid Gold 3D perspective hex grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[460px] overflow-hidden"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[520px] overflow-hidden"
         style={{
           maskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 95%)",
+            "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 52%, rgba(0,0,0,0) 96%)",
           WebkitMaskImage:
-            "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 95%)",
+            "linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 52%, rgba(0,0,0,0) 96%)",
         }}
       >
         <MeshBackground />
       </div>
       <div className="flex w-full max-w-2xl flex-col items-stretch gap-8">
-        {/* Hero */}
-        <header className="text-center">
-          <h1 className="text-3xl font-semibold tracking-tight leading-tight text-kumo-default sm:text-4xl">
+        {/* Flashy Material Design Hero */}
+        <header className="flex flex-col items-center text-center">
+          <span className="md-gold-badge mb-4 inline-flex items-center gap-2 rounded-full px-4 py-1 text-[11px] font-bold uppercase tracking-[0.14em]">
+            <span className="h-2 w-2 rounded-full bg-[#00a854] shadow-[0_0_8px_#00c853]" />
+            Emerald &amp; Gold Material Studio
+            <span className="h-2 w-2 rounded-full bg-[#d4a017] shadow-[0_0_8px_#ffd700]" />
+          </span>
+          <h1 className="md-hero-title text-4xl font-extrabold tracking-tight leading-tight sm:text-5xl">
             What are we working on?
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-[14px] leading-5 tracking-[-0.25px] text-kumo-subtle">
+          <p className="mx-auto mt-3 max-w-md text-[15px] leading-6 font-medium text-kumo-subtle">
             Ask a question, create an output, or create an app that works with your tools and data.
           </p>
         </header>
 
-        {/* Composer */}
-        <ChatComposer
-          createCapsuleGatekeeper={createCapsuleGatekeeper}
-          getOverseer={getOverseer}
-          onSend={handleSend}
-          isAgentActive={false}
-          models={models}
-          selectedModel={selectedModel === null ? null : { id: selectedModel }}
-          modelsLoading={modelsLoading}
-          onModelChange={handleModelChange}
-          newChat
-          offerFormats
-          autoFocus
-          minRows={3}
-          seedText={seed?.text}
-          seedNonce={seed?.nonce}
-          draftStorageKey={currentUser
-            ? composerDraftStorageKey(currentUser.id, "home")
-            : undefined}
-        />
+        {/* Elevated Material 3 Composer with Emerald & Gold breathing halo */}
+        <div className="relative">
+          <div aria-hidden="true" className="prompt-glow" />
+          <ChatComposer
+            createCapsuleGatekeeper={createCapsuleGatekeeper}
+            getOverseer={getOverseer}
+            onSend={handleSend}
+            isAgentActive={false}
+            models={models}
+            selectedModel={selectedModel === null ? null : { id: selectedModel }}
+            modelsLoading={modelsLoading}
+            onModelChange={handleModelChange}
+            newChat
+            offerFormats
+            autoFocus
+            minRows={3}
+            seedText={seed?.text}
+            seedNonce={seed?.nonce}
+            draftStorageKey={currentUser
+              ? composerDraftStorageKey(currentUser.id, "home")
+              : undefined}
+          />
+        </div>
 
-        {/* A few example work tasks to spark ideas. Picking one seeds the composer above. */}
+        {/* Material Design Elevated Task Suggestion Cards */}
         <HomeTaskSuggestions
           onPick={(suggestion) =>
             setSeed((prev) => ({ text: suggestion, nonce: (prev?.nonce ?? 0) + 1 }))

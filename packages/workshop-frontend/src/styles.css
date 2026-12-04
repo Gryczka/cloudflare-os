@@ -4,10 +4,10 @@
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
 
 @theme {
-  /* ===== FONTS ===== */
-  --font-sans: "FT Kunst Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "Roboto", "Helvetica Neue", sans-serif;
-  --font-mono: "Apercu Mono Pro", "SF Mono", Menlo, Monaco, Consolas, monospace;
+  /* ===== FONTS (Material Design Roboto-led geometric sans) ===== */
+  --font-sans: "Roboto", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    "Helvetica Neue", sans-serif;
+  --font-mono: "Roboto Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
 
   /* ===== TEXT SIZES (restore Tailwind defaults, overriding Kumo's 12/13/14/16px) ===== */
   --text-xs: 0.75rem;
@@ -19,92 +19,100 @@
   --text-lg: 1.125rem;
   --text-lg--line-height: 1.75rem;
 
-  /* ===== KUMO SEMANTIC COLOR OVERRIDES =====
-     Near-neutral, barely-warm greys for every surface, border, and neutral text. The brand orange
-     is reserved for *intent only* (active item, links, primary action, focus) so it actually pops.
-     This is the single biggest lever between a "consumer/playground" feel and an enterprise one. */
+  /* ===== EMERALD & GOLD MATERIAL DESIGN 3 EXPRESSIVE PALETTE =====
+     Lush emerald-tinted tonal surfaces paired with vibrant Material Emerald primary and
+     radiant liquid-gold highlights, multi-layer Material elevation, and glossy sheen. */
 
-  /* Background tokens — near-white neutrals with a faint warm undertone */
-  --color-kumo-base: #fcfcfb;
-  --color-kumo-elevated: #f8f8f7;
-  --color-kumo-tint: #f3f3f1;
-  --color-kumo-overlay: #fbfbfa;
-  --color-kumo-recessed: #efeeec;
+  /* Background tokens — Material You emerald-tinted tonal surfaces */
+  --color-kumo-base: #f2fbf5;
+  --color-kumo-elevated: #e3f5e9;
+  --color-kumo-tint: #cdecd8;
+  --color-kumo-overlay: #ffffff;
+  --color-kumo-recessed: #d8f0e0;
   --color-kumo-control: #ffffff;
-  --color-kumo-contrast: #14110f;
-  --color-kumo-fill: #e8e7e4;
-  --color-kumo-fill-hover: #dededb;
-  --color-kumo-interact: #cac8c3;
+  --color-kumo-contrast: #005c2e;
+  --color-kumo-fill: #c0e6ce;
+  --color-kumo-fill-hover: #a6dab9;
+  --color-kumo-interact: #7ec49b;
 
-  /* Brand — warm orange accent (intent only) */
-  --color-kumo-brand: #ff4801;
-  --color-kumo-brand-hover: #e03f00;
+  /* Brand — Vibrant Material Emerald + Liquid Gold secondary tokens */
+  --color-kumo-brand: #008744;
+  --color-kumo-brand-hover: #006b35;
 
-  /* Border / line tokens — neutral hairlines */
-  --color-kumo-line: #1411100f;
-  --color-kumo-ring: #cac8c3;
+  /* Flashy Gold & Emerald Material Design custom tokens */
+  --color-md-gold: #d4a017;
+  --color-md-gold-bright: #ffd700;
+  --color-md-gold-deep: #9e7200;
+  --color-md-gold-container: #fff4cc;
+  --color-md-emerald-bright: #00c853;
+  --color-md-emerald-deep: #004d25;
+  --color-md-emerald-container: #b9f6ca;
+
+  /* Border / line tokens — emerald-gold crisp Material hairlines */
+  --color-kumo-line: #00683424;
+  --color-kumo-ring: #d4a017;
 
   /* Chat surface tokens */
-  --color-kumo-bubble-user: #f1f0ee;
+  --color-kumo-bubble-user: #e1f5e8;
 
-  /* Status tints — keep functional colors, warm the tints */
+  /* Status tints */
   --color-kumo-info: oklch(62.3% 0.214 259.815);
   --color-kumo-info-tint: oklch(90% 0.06 250);
-  --color-kumo-warning: oklch(79.5% 0.184 86.047);
-  --color-kumo-warning-tint: oklch(92% 0.08 85);
-  --color-kumo-danger: oklch(63.7% 0.237 25.331);
+  --color-kumo-warning: #d49400;
+  --color-kumo-warning-tint: #fff3c4;
+  --color-kumo-danger: oklch(59% 0.237 25.331);
   --color-kumo-danger-tint: oklch(92% 0.06 25);
-  --color-kumo-success: oklch(72.3% 0.219 149.579);
-  --color-kumo-success-tint: oklch(92% 0.08 150);
+  --color-kumo-success: #008744;
+  --color-kumo-success-tint: #d2f6df;
 
   /* Tooltip */
-  --color-kumo-tip-shadow: #14111014;
+  --color-kumo-tip-shadow: #003d1f26;
   --color-kumo-arrow-edge: var(--color-kumo-line);
   --color-kumo-arrow-stroke: transparent;
 
-  /* Text color tokens — near-neutral greys (faint warm undertone, no brown) */
-  --text-color-kumo-default: #1c1a18;
-  --text-color-kumo-default-hover: #100f0d;
+  /* Text color tokens — deep royal forest ink */
+  --text-color-kumo-default: #062b18;
+  --text-color-kumo-default-hover: #021a0e;
   --text-color-kumo-inverse: #ffffff;
-  --text-color-kumo-strong: #100f0d;
-  --text-color-kumo-subtle: oklch(52% 0.006 60);
-  --text-color-kumo-inactive: oklch(66% 0.005 60);
-  --text-color-kumo-brand: #ff4801;
-  --text-color-kumo-link: #ff4801;
-  --text-color-kumo-success: oklch(72.3% 0.219 149.579);
-  --text-color-kumo-danger: oklch(63.7% 0.237 25.331);
-  --text-color-kumo-warning: oklch(47.6% 0.114 61.907);
+  --text-color-kumo-strong: #032012;
+  --text-color-kumo-subtle: #28593f;
+  --text-color-kumo-inactive: #4b7a60;
+  --text-color-kumo-brand: #007a3d;
+  --text-color-kumo-link: #007a3d;
+  --text-color-kumo-success: #007a3d;
+  --text-color-kumo-danger: oklch(58% 0.237 25.331);
+  --text-color-kumo-warning: #8f6200;
 
-  /* ===== CUSTOM BRAND TOKENS (for direct use alongside Kumo tokens) ===== */
-  --color-accent-100: #ff4801;
-  --color-accent-200: #ff7038;
-  --color-background-100: #fcfcfb;
-  --color-background-200: #f8f8f7;
-  --color-background-300: #f3f3f1;
-  --color-foreground-100: #100f0d;
-  --color-foreground-200: #100f0d;
-  --color-foreground-300: #1c1a18;
-  --color-border-100: #e8e7e4;
-  --color-border-100-50: #e8e7e480;
-  --color-selection-bg: #ffe9e0;
-  --color-selection-text: #ff500a;
-  --color-shadow-accent-light: #ffa683;
-  --color-shadow-accent-dark: #b13200;
+  /* ===== CUSTOM BRAND TOKENS ===== */
+  --color-accent-100: #008744;
+  --color-accent-200: #00c853;
+  --color-background-100: #f2fbf5;
+  --color-background-200: #e3f5e9;
+  --color-background-300: #cdecd8;
+  --color-foreground-100: #032012;
+  --color-foreground-200: #062b18;
+  --color-foreground-300: #28593f;
+  --color-border-100: #b8e0c7;
+  --color-border-100-50: #b8e0c780;
+  --color-selection-bg: #ffefc2;
+  --color-selection-text: #005c2e;
+  --color-shadow-accent-light: #ffd70080;
+  --color-shadow-accent-dark: #004d25;
 
-  /* Category colors */
-  --color-compute-100: #0a95ff;
-  --color-compute-200: #0a95ff1a;
-  --color-storage-100: #ee0ddb;
-  --color-storage-200: #ee0ddb1a;
-  --color-ai-100: #19e306;
-  --color-ai-200: #f2f5e1;
-  --color-media-100: #9616ff;
-  --color-media-200: #f8ebee;
+  /* Category colors — Jewel-toned Material palette */
+  --color-compute-100: #00897b;
+  --color-compute-200: #00897b1a;
+  --color-storage-100: #c79100;
+  --color-storage-200: #ffd54f33;
+  --color-ai-100: #00c853;
+  --color-ai-200: #e0f7e9;
+  --color-media-100: #2e7d32;
+  --color-media-200: #dcedc8;
 
   /* Status colors */
-  --color-status-live: oklch(72.3% 0.219 149.579);
-  --color-status-draft: oklch(68.1% 0.162 75.834);
-  --color-status-building: oklch(62.3% 0.214 259.815);
+  --color-status-live: #00c853;
+  --color-status-draft: #f5b800;
+  --color-status-building: #00897b;
 
   /* Spacing / layout */
   --spacing: 0.25rem;
@@ -114,108 +122,148 @@
   --container-3xl: 48rem;
   --container-4xl: 56rem;
 
-  /* Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
+  /* Material Design 3 Shape Scale (generous rounded corners) */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
 
-  /* Transitions.
-     Default CSS curves are too weak to feel intentional; keep them for legacy callers but add
-     stronger custom variants (per Emil Kowalski's guidance) for UI motion:
-       --ease-out-strong    entrances / responsive feedback (starts fast)
-       --ease-in-out-strong on-screen movement / morphing
-       --ease-drawer        iOS-like drawer/sheet curve */
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-  --default-transition-duration: 0.15s;
-  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Material Design Emphasized Easing Curves */
+  --ease-in: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-out: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-in-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-strong: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-in-out-strong: cubic-bezier(0.2, 0, 0, 1);
+  --ease-drawer: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --default-transition-duration: 0.2s;
+  --default-transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
 
-  /* Shadows */
-  --shadow-stack: 1px 6px 6px 0 #fff3 inset, 0 0 0px 0 #ffffff59 inset,
-    0 4px 12px 0 #00000005, 0 0 0px 0 #00000005, 0 2px 12px 0 #00000008;
+  /* Authentic Material Design Multi-Layer Elevation Shadows (Emerald + Gold Tinted) */
+  --md-elev-1:
+    0 1px 3px 1px rgba(0, 61, 31, 0.12),
+    0 1px 2px 0 rgba(0, 61, 31, 0.22);
+  --md-elev-2:
+    0 2px 6px 2px rgba(0, 61, 31, 0.12),
+    0 1px 2px 0 rgba(0, 61, 31, 0.24),
+    0 0 0 1px rgba(212, 160, 23, 0.18);
+  --md-elev-3:
+    0 4px 12px 3px rgba(0, 61, 31, 0.16),
+    0 2px 4px 0 rgba(0, 61, 31, 0.24),
+    0 0 0 1px rgba(212, 160, 23, 0.28);
+  --md-elev-4:
+    0 8px 20px 4px rgba(0, 61, 31, 0.18),
+    0 3px 8px 0 rgba(212, 160, 23, 0.24),
+    0 0 0 1.5px rgba(212, 160, 23, 0.36);
+  --md-elev-5:
+    0 14px 32px 6px rgba(0, 61, 31, 0.22),
+    0 6px 14px 0 rgba(212, 160, 23, 0.3),
+    0 0 0 2px rgba(255, 215, 0, 0.45);
+
+  --shadow-stack: var(--md-elev-3);
 }
 
 [data-mode="dark"] {
-  /* Seal-inspired dark palette: violet-tinted surfaces around hue 285, not neutral black. */
-  --color-kumo-base: oklch(0.115 0.012 285);
-  --color-kumo-elevated: oklch(0.155 0.011 285);
-  --color-kumo-tint: oklch(0.225 0.025 285);
-  --color-kumo-overlay: oklch(0.155 0.011 285);
-  --color-kumo-recessed: oklch(0.1 0.012 285);
-  --color-kumo-control: oklch(0.155 0.011 285);
-  --color-kumo-contrast: var(--color-kumo-brand);
-  --color-kumo-strong: var(--color-kumo-brand-hover);
-  --color-kumo-fill: oklch(0.225 0.025 285);
-  --color-kumo-fill-hover: oklch(0.295 0.045 285);
-  --color-kumo-interact: oklch(0.34 0.022 285);
-  --color-kumo-line: oklch(0.34 0.022 285);
-  --color-kumo-ring: oklch(0.52 0.065 285);
-  --color-kumo-bubble-user: oklch(0.225 0.025 285);
+  /* Imperial Obsidian Emerald & Molten Gold Dark Mode */
+  --color-kumo-base: #04150d;
+  --color-kumo-elevated: #082417;
+  --color-kumo-tint: #0e3824;
+  --color-kumo-overlay: #0a2b1c;
+  --color-kumo-recessed: #03100a;
+  --color-kumo-control: #0a2d1d;
+  --color-kumo-contrast: #00c853;
+  --color-kumo-strong: #00e676;
+  --color-kumo-fill: #13472f;
+  --color-kumo-fill-hover: #1b5e3f;
+  --color-kumo-interact: #2a7852;
+  --color-kumo-line: #ffd7002b;
+  --color-kumo-ring: #ffd54f;
+  --color-kumo-bubble-user: #0e3824;
 
-  --color-kumo-brand: #b84e00;
-  --color-kumo-brand-hover: #a54200;
+  --color-kumo-brand: #00c853;
+  --color-kumo-brand-hover: #00e676;
 
-  --color-kumo-info: oklch(62.3% 0.214 259.815);
-  --color-kumo-info-tint: oklch(0.25 0.065 259.815);
-  --color-kumo-warning: oklch(55.5% 0.163 48.998);
-  --color-kumo-warning-tint: oklch(0.27 0.06 84.429);
-  --color-kumo-danger: oklch(50.5% 0.213 27.518);
+  --color-md-gold: #ffd54f;
+  --color-md-gold-bright: #ffe57f;
+  --color-md-gold-deep: #ffb300;
+  --color-md-gold-container: #3a2b00;
+  --color-md-emerald-bright: #00e676;
+  --color-md-emerald-deep: #003d1f;
+  --color-md-emerald-container: #0c4728;
+
+  --color-kumo-info: oklch(72% 0.18 250);
+  --color-kumo-info-tint: oklch(0.24 0.065 250);
+  --color-kumo-warning: #ffca28;
+  --color-kumo-warning-tint: #3a2b00;
+  --color-kumo-danger: oklch(60% 0.213 27.518);
   --color-kumo-danger-tint: oklch(0.25 0.065 25.331);
-  --color-kumo-success: oklch(52.7% 0.154 150.069);
-  --color-kumo-success-tint: oklch(0.25 0.06 150.069);
+  --color-kumo-success: #00e676;
+  --color-kumo-success-tint: #0c4728;
 
-  --color-kumo-tip-shadow: #00000066;
+  --color-kumo-tip-shadow: #00000088;
   --color-kumo-arrow-edge: transparent;
   --color-kumo-arrow-stroke: var(--color-kumo-line);
 
-  --text-color-kumo-default: oklch(0.92 0.01 285);
-  --text-color-kumo-default-hover: oklch(0.97 0.006 285);
-  --text-color-kumo-inverse: #ffffff;
-  --text-color-kumo-strong: oklch(0.92 0.01 285);
-  --text-color-kumo-subtle: oklch(0.66 0.02 285);
-  --text-color-kumo-inactive: oklch(0.58 0.025 285);
-  --text-color-kumo-brand: #ff8a5c;
-  --text-color-kumo-link: #ff8a5c;
-  --text-color-kumo-success: oklch(79.2% 0.209 151.711);
-  --text-color-kumo-danger: oklch(70.4% 0.191 22.216);
-  --text-color-kumo-warning: oklch(82.8% 0.189 84.429);
+  --text-color-kumo-default: #edfbf2;
+  --text-color-kumo-default-hover: #ffffff;
+  --text-color-kumo-inverse: #032012;
+  --text-color-kumo-strong: #fff8dc;
+  --text-color-kumo-subtle: #94cca9;
+  --text-color-kumo-inactive: #629978;
+  --text-color-kumo-brand: #ffd54f;
+  --text-color-kumo-link: #ffd54f;
+  --text-color-kumo-success: #69f0ae;
+  --text-color-kumo-danger: oklch(72% 0.191 22.216);
+  --text-color-kumo-warning: #ffe082;
 
-  --color-accent-100: #b84e00;
-  --color-accent-200: #ff8a5c;
-  --color-background-100: oklch(0.115 0.012 285);
-  --color-background-200: oklch(0.155 0.011 285);
-  --color-background-300: oklch(0.225 0.025 285);
-  --color-foreground-100: oklch(0.92 0.01 285);
-  --color-foreground-200: oklch(0.78 0.018 285);
-  --color-foreground-300: oklch(0.66 0.02 285);
-  --color-border-100: oklch(0.34 0.022 285);
-  --color-border-100-50: oklch(0.34 0.022 285 / 0.5);
-  --color-selection-bg: color-mix(in srgb, var(--color-kumo-brand) 28%, transparent);
-  --color-selection-text: oklch(0.97 0.006 285);
-  --color-shadow-accent-light: #ff663355;
-  --color-shadow-accent-dark: #00000080;
+  --color-accent-100: #00c853;
+  --color-accent-200: #ffd54f;
+  --color-background-100: #04150d;
+  --color-background-200: #082417;
+  --color-background-300: #0e3824;
+  --color-foreground-100: #edfbf2;
+  --color-foreground-200: #c8f0d8;
+  --color-foreground-300: #94cca9;
+  --color-border-100: #ffd70033;
+  --color-border-100-50: #ffd7001a;
+  --color-selection-bg: #ffd70038;
+  --color-selection-text: #fff8dc;
+  --color-shadow-accent-light: #ffd70055;
+  --color-shadow-accent-dark: #00000099;
 
-  --color-compute-100: oklch(74% 0.16 250);
-  --color-compute-200: oklch(0.25 0.065 250);
-  --color-storage-100: oklch(78% 0.22 325);
-  --color-storage-200: oklch(0.25 0.07 325);
-  --color-ai-100: oklch(79.2% 0.209 151.711);
-  --color-ai-200: oklch(0.25 0.06 150);
-  --color-media-100: oklch(78% 0.19 300);
-  --color-media-200: oklch(0.25 0.07 300);
+  --color-compute-100: #26a69a;
+  --color-compute-200: #004d4066;
+  --color-storage-100: #ffd54f;
+  --color-storage-200: #3a2b0088;
+  --color-ai-100: #00e676;
+  --color-ai-200: #0c472888;
+  --color-media-100: #aeea00;
+  --color-media-200: #1b3a0888;
 
-  --color-status-live: oklch(79.2% 0.209 151.711);
-  --color-status-draft: oklch(82.8% 0.189 84.429);
-  --color-status-building: oklch(74% 0.16 250);
+  --color-status-live: #00e676;
+  --color-status-draft: #ffd54f;
+  --color-status-building: #26a69a;
 
-  --shadow-stack: 1px 6px 6px 0 #ffffff08 inset, 0 0 0 1px #ffffff05 inset,
-    0 18px 40px 0 #00000033, 0 4px 12px 0 #0000002e;
+  --md-elev-1:
+    0 2px 6px 0 rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 215, 0, 0.14);
+  --md-elev-2:
+    0 4px 12px 2px rgba(0, 0, 0, 0.52),
+    0 0 0 1px rgba(255, 215, 0, 0.22);
+  --md-elev-3:
+    0 8px 20px 3px rgba(0, 0, 0, 0.58),
+    0 0 18px -4px rgba(0, 200, 83, 0.28),
+    0 0 0 1px rgba(255, 215, 0, 0.32);
+  --md-elev-4:
+    0 12px 28px 4px rgba(0, 0, 0, 0.66),
+    0 0 28px -4px rgba(255, 213, 79, 0.3),
+    0 0 0 1.5px rgba(255, 213, 79, 0.48);
+  --md-elev-5:
+    0 18px 40px 6px rgba(0, 0, 0, 0.75),
+    0 0 36px -2px rgba(255, 215, 0, 0.38),
+    0 0 0 2px rgba(255, 215, 0, 0.62);
+
+  --shadow-stack: var(--md-elev-3);
 }
 
 :root {
@@ -236,7 +284,261 @@ body {
   overflow: hidden;
   font-family: var(--font-sans);
   background-color: var(--color-kumo-base);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 15% 0%, rgba(0, 200, 83, 0.11), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 88% 12%, rgba(255, 215, 0, 0.13), transparent 62%);
   color: var(--text-color-kumo-default);
+}
+
+[data-mode="dark"] body {
+  background-image:
+    radial-gradient(ellipse 80% 55% at 15% 0%, rgba(0, 200, 83, 0.16), transparent 65%),
+    radial-gradient(ellipse 70% 50% at 88% 10%, rgba(255, 215, 0, 0.14), transparent 62%);
+}
+
+/* ============================================================================
+   FLASHY MATERIAL DESIGN 3 EXPRESSIVE — EMERALD & GOLD SHOWCASE PRIMITIVES
+   ============================================================================ */
+
+@keyframes md-gold-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes md-sheen-sweep {
+  0% { transform: translateX(-140%) skewX(-22deg); }
+  100% { transform: translateX(260%) skewX(-22deg); }
+}
+
+@keyframes md-float-glow {
+  0%, 100% { opacity: 0.55; transform: scale(0.97); }
+  50% { opacity: 0.85; transform: scale(1.04); }
+}
+
+/* Animated molten-gold ribbon running along the top chrome and auth cards */
+.md-gold-ribbon {
+  background: linear-gradient(
+    90deg,
+    #006b35 0%,
+    #00c853 18%,
+    #ffd700 38%,
+    #fff4b8 50%,
+    #f5b800 64%,
+    #00c853 84%,
+    #006b35 100%
+  );
+  background-size: 260% 100%;
+  animation: md-gold-shimmer 5s linear infinite;
+}
+
+/* Material Design Top App Bar — Emerald Jewel Gradient + Gold Bottom Trim */
+.md-app-bar {
+  background: linear-gradient(100deg, #005c2e 0%, #007f3f 52%, #006633 100%);
+  color: #ffffff;
+  border-bottom: 2px solid #ffd700;
+  box-shadow:
+    0 4px 14px rgba(0, 61, 31, 0.28),
+    0 1px 0 rgba(255, 215, 0, 0.5) inset;
+}
+
+[data-mode="dark"] .md-app-bar {
+  background: linear-gradient(100deg, #052616 0%, #0a4226 52%, #062b19 100%);
+  border-bottom: 2px solid #ffd54f;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.55),
+    0 0 22px rgba(255, 215, 0, 0.14);
+}
+
+/* Material Design 3 Elevated Navigation Drawer */
+.md-drawer {
+  background: linear-gradient(
+    180deg,
+    var(--color-kumo-elevated) 0%,
+    color-mix(in srgb, var(--color-kumo-elevated) 88%, var(--color-md-gold-container)) 100%
+  );
+  border-right: 1.5px solid color-mix(in srgb, var(--color-md-gold) 45%, var(--color-kumo-line));
+  box-shadow: var(--md-elev-3);
+}
+
+/* Brand header inside the Material Drawer */
+.md-drawer-header {
+  background: linear-gradient(115deg, #005c2e 0%, #008744 65%, #b8860b 140%);
+  color: #ffffff;
+  border-bottom: 2px solid #ffd700;
+  box-shadow: 0 3px 10px rgba(0, 61, 31, 0.22);
+}
+
+[data-mode="dark"] .md-drawer-header {
+  background: linear-gradient(115deg, #052817 0%, #0c4f2d 65%, #664c00 140%);
+  border-bottom: 2px solid #ffd54f;
+}
+
+/* Gleaming Emerald-Gold Logo Medallion */
+.md-crest {
+  background: linear-gradient(135deg, #00c853 0%, #007a3d 55%, #004d25 100%);
+  border: 2px solid #ffd700;
+  box-shadow:
+    0 4px 14px rgba(0, 92, 46, 0.35),
+    0 0 14px rgba(255, 215, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+/* Material 3 Active Navigation Pill Indicator */
+.md-nav-pill-active {
+  background: linear-gradient(95deg, #008744 0%, #00a854 70%, #d4a017 145%) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  border: 1px solid rgba(255, 215, 0, 0.65);
+  box-shadow:
+    0 3px 10px rgba(0, 107, 53, 0.34),
+    0 0 12px rgba(255, 215, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.md-nav-pill-active .md-nav-icon {
+  color: #ffe57f !important;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.6));
+}
+
+.md-nav-pill-inactive:hover {
+  background: linear-gradient(
+    95deg,
+    color-mix(in srgb, var(--color-kumo-tint) 92%, transparent),
+    color-mix(in srgb, var(--color-md-gold-container) 55%, var(--color-kumo-tint))
+  );
+  box-shadow: var(--md-elev-1);
+}
+
+/* Flashy Material Design Floating Action Button (FAB) & Primary CTA */
+.md-fab {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #00a854 0%, #007a3d 52%, #c99700 125%) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ffd700 !important;
+  box-shadow:
+    0 4px 14px rgba(0, 92, 46, 0.38),
+    0 2px 6px rgba(212, 160, 23, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.42) !important;
+  transition: transform 200ms var(--ease-out-strong), box-shadow 200ms var(--ease-out-strong), filter 200ms ease !important;
+}
+
+.md-fab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 245, 180, 0.42), transparent);
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+}
+
+.md-fab:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.06);
+  box-shadow:
+    0 8px 22px rgba(0, 92, 46, 0.45),
+    0 0 20px rgba(255, 215, 0, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.55) !important;
+}
+
+.md-fab:hover:not(:disabled)::after {
+  animation: md-sheen-sweep 700ms var(--ease-out-strong);
+}
+
+.md-fab:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+}
+
+/* Material Design 3 Elevated Surface Card with Gold Rim Reveal */
+.md-card {
+  position: relative;
+  background: var(--color-kumo-control);
+  border: 1.5px solid color-mix(in srgb, var(--color-md-gold) 35%, var(--color-kumo-line));
+  box-shadow: var(--md-elev-2);
+  transition: transform 220ms var(--ease-out-strong), box-shadow 220ms var(--ease-out-strong), border-color 220ms ease;
+}
+
+.md-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-md-gold);
+  box-shadow: var(--md-elev-4);
+}
+
+.md-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Material 3 Elevated Hero Prompt Composer */
+.md-composer {
+  background: var(--color-kumo-control);
+  border: 2px solid color-mix(in srgb, var(--color-md-gold) 62%, var(--color-kumo-brand));
+  border-radius: 1.75rem;
+  box-shadow: var(--md-elev-4);
+  transition: transform 220ms var(--ease-out-strong), box-shadow 220ms var(--ease-out-strong), border-color 220ms ease;
+}
+
+.md-composer:focus-within {
+  transform: translateY(-2px);
+  border-color: var(--color-md-gold-bright);
+  box-shadow: var(--md-elev-5);
+}
+
+/* Dramatic Emerald-to-Gold Metallic Display Heading */
+.md-hero-title {
+  background: linear-gradient(110deg, #004d25 0%, #008744 38%, #c99700 72%, #f5b800 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(212, 160, 23, 0.22));
+}
+
+[data-mode="dark"] .md-hero-title {
+  background: linear-gradient(110deg, #69f0ae 0%, #00e676 35%, #ffd700 72%, #fff1a6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 16px rgba(255, 215, 0, 0.28));
+}
+
+/* Shimmering Material 3 Gold Assist Chip */
+.md-gold-badge {
+  background: linear-gradient(
+    110deg,
+    var(--color-md-emerald-container) 0%,
+    var(--color-md-gold-container) 55%,
+    var(--color-md-emerald-container) 100%
+  );
+  background-size: 220% 100%;
+  animation: md-gold-shimmer 6s ease infinite;
+  border: 1.5px solid var(--color-md-gold);
+  color: var(--color-md-emerald-deep);
+  box-shadow: var(--md-elev-2);
+}
+
+[data-mode="dark"] .md-gold-badge {
+  background: linear-gradient(110deg, #0c4728 0%, #4d3800 55%, #0c4728 100%);
+  color: #ffe57f;
+  border-color: #ffd54f;
+}
+
+/* Elevated Material Auth Card */
+.md-auth-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-kumo-control);
+  border: 1.5px solid color-mix(in srgb, var(--color-md-gold) 55%, var(--color-kumo-line));
+  border-radius: 1.75rem;
+  box-shadow: var(--md-elev-5);
+}
+
+/* Gold-rimmed tonal icon medallion */
+.md-icon-medallion {
+  background: linear-gradient(135deg, #00a854 0%, #006b35 68%, #d4a017 135%);
+  color: #fff8dc;
+  border: 1px solid rgba(255, 215, 0, 0.7);
+  box-shadow: 0 3px 10px rgba(0, 92, 46, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .app-viewport {
@@ -259,10 +561,6 @@ body {
 }
 
 @layer utilities {
-  /* Turns a Kumo Dialog into a keyboard-safe bottom sheet on phones (and very short windows).
-     The `body` prefix and !important are load-bearing: they out-rank both Kumo's own dialog
-     styles and the per-dialog Tailwind `!` utilities (same layer, lower specificity), which
-     still apply on desktop where this block is inactive. */
   @media (max-width: 767px), (max-height: 520px) {
     body .responsive-dialog {
       top: auto !important;
@@ -295,10 +593,6 @@ body {
     }
   }
 
-  /* A dialog hosting a `visual-viewport-fixed` overlay (the share dialog's full-screen snapshot)
-     must not be translated: a translated ancestor confines `position: fixed` to itself. The
-     overlay covers the dialog meanwhile, so where the dialog sits is moot. After the media block,
-     whose bottom-sheet `translate` this must also override. */
   body .dialog-hosts-fullscreen {
     translate: none !important;
     transform: none !important;
@@ -316,26 +610,26 @@ code {
 
 /* Prompt input focus */
 .prompt-input {
-  border-color: var(--color-kumo-line);
-  background: var(--color-kumo-base);
-  box-shadow: var(--shadow-stack);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border-color: var(--color-md-gold);
+  background: var(--color-kumo-control);
+  box-shadow: var(--md-elev-3);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s var(--ease-out-strong);
 }
 
 .prompt-input:focus-within {
-  border-color: var(--color-kumo-brand);
-  box-shadow: var(--shadow-stack), 0 0 0 3px var(--color-selection-bg);
+  border-color: var(--color-md-gold-bright);
+  box-shadow: var(--md-elev-5);
 }
 
 /* Template card hover */
 .template-card {
-  transition: transform 0.2s var(--ease-out),
-    box-shadow 0.2s var(--ease-out);
+  transition: transform 0.22s var(--ease-out-strong),
+    box-shadow 0.22s var(--ease-out-strong);
 }
 
 .template-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  transform: translateY(-3px);
+  box-shadow: var(--md-elev-4);
 }
 
 /* Smooth scrolling */
@@ -362,129 +656,75 @@ html {
 
 /* Connection chip */
 .connection-chip {
-  border-color: var(--color-kumo-line);
-  background: var(--color-kumo-elevated);
-  transition: border-color 0.15s ease, background 0.15s ease;
+  border-color: color-mix(in srgb, var(--color-md-gold) 45%, var(--color-kumo-line));
+  background: var(--color-kumo-control);
+  box-shadow: var(--md-elev-1);
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s var(--ease-out), box-shadow 0.15s ease;
 }
 .connection-chip:hover {
-  border-color: var(--color-kumo-fill);
+  border-color: var(--color-md-gold);
   background: var(--color-kumo-tint);
+  transform: translateY(-1px);
+  box-shadow: var(--md-elev-2);
 }
 
 .themed-surface-inset {
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-kumo-fill) 65%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-md-gold) 35%, transparent);
 }
 
 .themed-inset-outline {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-kumo-fill) 65%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-md-gold) 45%, transparent);
 }
 
 .themed-user-bubble-shadow {
-  box-shadow:
-    0 1px 1px rgba(82, 16, 0, 0.03),
-    inset 0 1px 0 color-mix(in srgb, var(--color-kumo-fill) 65%, transparent);
+  box-shadow: var(--md-elev-1);
 }
 
 .themed-thumbnail-shadow {
-  box-shadow: 0 2px 14px rgba(20, 17, 16, 0.1);
+  box-shadow: var(--md-elev-2);
 }
 
 .themed-floating-shadow {
-  box-shadow: 0 8px 20px rgba(82, 16, 0, 0.1);
+  box-shadow: var(--md-elev-3);
 }
 
 .themed-floating-shadow-lg {
-  box-shadow: 0 14px 36px rgba(82, 16, 0, 0.1);
+  box-shadow: var(--md-elev-4);
 }
 
 .themed-bottom-shadow {
-  box-shadow: 0 4px 10px -8px rgba(82, 16, 0, 0.1);
+  box-shadow: 0 4px 12px -4px rgba(0, 61, 31, 0.18);
 }
 
 .themed-compact-shadow {
-  box-shadow: 0 8px 24px -20px rgba(82, 16, 0, 0.28);
+  box-shadow: var(--md-elev-2);
 }
 
 .themed-compact-shadow:focus-within {
-  box-shadow: 0 10px 28px -20px rgba(82, 16, 0, 0.34);
+  box-shadow: var(--md-elev-4);
 }
 
 .themed-card-hover-shadow:hover {
-  box-shadow: 0 8px 20px -16px rgba(82, 16, 0, 0.12);
+  box-shadow: var(--md-elev-4);
 }
 
 .themed-row-hover-shadow:hover {
-  box-shadow: 0 8px 20px -18px rgba(82, 16, 0, 0.28);
+  box-shadow: var(--md-elev-2);
 }
 
 .themed-accent-glow {
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--color-kumo-brand) 12%, transparent) 0%,
-    color-mix(in srgb, var(--color-kumo-tint) 38%, transparent) 38%,
-    transparent 70%
+    color-mix(in srgb, var(--color-md-gold-bright) 24%, transparent) 0%,
+    color-mix(in srgb, var(--color-kumo-brand) 22%, transparent) 42%,
+    transparent 72%
   );
 }
 
-[data-mode="dark"] .themed-surface-inset {
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-kumo-line) 80%, transparent);
-}
-
-[data-mode="dark"] .themed-inset-outline {
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-kumo-line) 80%, transparent);
-}
-
-[data-mode="dark"] .themed-user-bubble-shadow {
-  box-shadow:
-    0 1px 1px rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 color-mix(in srgb, var(--color-kumo-line) 80%, transparent);
-}
-
-[data-mode="dark"] .themed-thumbnail-shadow {
-  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.34);
-}
-
-[data-mode="dark"] .themed-floating-shadow {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
-}
-
-[data-mode="dark"] .themed-floating-shadow-lg {
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
-}
-
-[data-mode="dark"] .themed-bottom-shadow {
-  box-shadow: 0 4px 10px -8px rgba(0, 0, 0, 0.48);
-}
-
-[data-mode="dark"] .themed-compact-shadow {
-  box-shadow: 0 8px 24px -20px rgba(0, 0, 0, 0.5);
-}
-
-[data-mode="dark"] .themed-compact-shadow:focus-within {
-  box-shadow: 0 10px 28px -20px rgba(0, 0, 0, 0.62);
-}
-
-[data-mode="dark"] .themed-card-hover-shadow:hover {
-  box-shadow: 0 8px 20px -16px rgba(0, 0, 0, 0.55);
-}
-
-[data-mode="dark"] .themed-row-hover-shadow:hover {
-  box-shadow: 0 8px 20px -18px rgba(0, 0, 0, 0.58);
-}
-
-/* Base UI positions an anchored popup by putting a `transform` on its positioner, the element that
-   wraps the popup inside the portal. That transform makes the positioner a stacking context, so the
-   z-index the popup carries only orders it against its own siblings and counts for nothing against
-   the page: a `z-[1]` sticky table header outranked a `z-[1100]` popover, and a tooltip in a dialog
-   sat under the dialog. Put the z-index where the stacking context is.
-
-   Matched on the popup Kumo puts inside, not on `[role="presentation"]` alone, which dialogs also
-   use for their backdrop and viewport — raising those would bury a dialog under its own backdrop. */
 [data-base-ui-portal] > [role="presentation"]:has(> .kumo-popover-popup, > .kumo-tooltip-popup) {
   z-index: 1100;
 }
 
-/* Keep global notifications above dialogs, which use z-indexes up to 1200. */
 [role="region"][aria-label="Notifications"] {
   z-index: 2000;
 }
@@ -493,7 +733,7 @@ html {
 @keyframes slide-in {
   from {
     opacity: 0;
-    transform: translateY(8px) scale(0.98);
+    transform: translateY(10px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -536,8 +776,6 @@ html {
   animation: share-expand-in 0.18s var(--ease-out) both;
 }
 
-/* Opacity-only entrance: used where the element must not move layout (e.g. the link composer
-   swapping in place of the create trigger). */
 @keyframes share-fade-in {
   from {
     opacity: 0;
@@ -551,11 +789,10 @@ html {
   animation: share-fade-in 0.16s var(--ease-out) both;
 }
 
-/* Newly added people / link rows briefly flash to confirm they landed. */
 @keyframes share-row-land {
   0%,
   20% {
-    background-color: var(--color-kumo-tint);
+    background-color: var(--color-md-gold-container);
   }
   100% {
     background-color: transparent;
@@ -597,6 +834,9 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .md-gold-ribbon,
+  .md-gold-badge,
+  .prompt-glow,
   .share-confirm-in,
   .share-expand-in,
   .share-fade-in,
@@ -607,9 +847,7 @@ html {
   }
 }
 
-/* Sidebar list scroll: thin and unobtrusive. The thumb is transparent at rest and only fades in
-   while the user is actually interacting with the rail (hover / active scroll), so the rail stays
-   calm by default. */
+/* Sidebar list scroll */
 .sidebar-scroll {
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
@@ -617,7 +855,7 @@ html {
 }
 .sidebar-scroll:hover,
 .sidebar-scroll:focus-within {
-  scrollbar-color: color-mix(in srgb, var(--color-kumo-interact) 60%, transparent) transparent;
+  scrollbar-color: color-mix(in srgb, var(--color-md-gold) 65%, transparent) transparent;
 }
 .sidebar-scroll::-webkit-scrollbar {
   width: 6px;
@@ -630,10 +868,10 @@ html {
 }
 .sidebar-scroll:hover::-webkit-scrollbar-thumb,
 .sidebar-scroll:focus-within::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--color-kumo-interact) 55%, transparent);
+  background: color-mix(in srgb, var(--color-md-gold) 55%, transparent);
 }
 .sidebar-scroll::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--color-kumo-interact) 80%, transparent);
+  background: var(--color-md-gold);
 }
 .sidebar-scroll::-webkit-scrollbar-track {
   background: transparent;
@@ -645,16 +883,16 @@ html {
 /* Chat panel resizer */
 .chat-panel {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-kumo-line) transparent;
+  scrollbar-color: color-mix(in srgb, var(--color-md-gold) 45%, var(--color-kumo-line)) transparent;
 }
 
 .chat-panel::-webkit-scrollbar {
-  width: 4px;
+  width: 5px;
 }
 
 .chat-panel::-webkit-scrollbar-thumb {
-  background: var(--color-kumo-line);
-  border-radius: 4px;
+  background: color-mix(in srgb, var(--color-md-gold) 45%, var(--color-kumo-line));
+  border-radius: 999px;
 }
 
 .chat-panel::-webkit-scrollbar-track {
@@ -738,7 +976,7 @@ html {
 @media (hover: hover) and (pointer: fine) {
   .connectors-hero-flow-line {
     animation: connectors-hero-flow 700ms linear infinite;
-    stroke: color-mix(in srgb, var(--color-kumo-brand) 52%, currentColor);
+    stroke: var(--color-md-gold);
   }
 }
 
@@ -751,7 +989,7 @@ html {
 .reveal-row {
   opacity: 0;
   transform: translateY(4px);
-  animation: reveal-row 220ms cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  animation: reveal-row 220ms cubic-bezier(0.05, 0.7, 0.1, 1) forwards;
 }
 
 @keyframes reveal-row {
@@ -778,22 +1016,21 @@ html {
 /* Right panel tab active */
 .panel-tab-active {
   color: var(--color-kumo-brand);
-  border-color: var(--color-kumo-brand);
+  border-color: var(--color-md-gold);
 }
 
 .file-row-active {
-  box-shadow: inset 3px 0 0 var(--color-kumo-brand);
+  box-shadow: inset 3px 0 0 var(--color-md-gold);
 }
 
 @supports (color: color-mix(in srgb, black, white)) {
   .file-row-active {
     box-shadow:
-      inset 3px 0 0 var(--color-kumo-brand),
-      inset 0 0 0 1px color-mix(in srgb, var(--color-kumo-brand) 28%, transparent);
+      inset 3px 0 0 var(--color-md-gold),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-kumo-brand) 30%, transparent);
   }
 }
 
-/* Make Kumo Select dropdown options match text-sm instead of the hardcoded text-base */
 [role="listbox"] [role="option"] {
   font-size: var(--text-sm) !important;
   line-height: var(--text-sm--line-height) !important;
@@ -806,23 +1043,23 @@ html {
   100% { left: -33%; }
 }
 
-/* Prompt breathing glow */
-@keyframes prompt-breathe {
-  0%, 100% { opacity: 0.35; transform: scale(0.95); }
-  50% { opacity: 0.55; transform: scale(1.05); }
-}
-
+/* Radiant Emerald & Gold breathing aura behind Hero Composer */
 .prompt-glow {
   position: absolute;
-  inset: -24px -32px;
-  border-radius: 2rem;
-  background: radial-gradient(ellipse at center, var(--color-kumo-brand) 0%, transparent 70%);
-  opacity: 0.35;
-  filter: blur(40px);
+  inset: -26px -34px;
+  border-radius: 2.5rem;
+  background: radial-gradient(
+    ellipse at 32% 45%,
+    rgba(0, 200, 83, 0.36) 0%,
+    rgba(255, 215, 0, 0.34) 48%,
+    transparent 74%
+  );
+  opacity: 0.65;
+  filter: blur(36px);
   z-index: -1;
   pointer-events: none;
-  animation: prompt-breathe 5s ease-in-out infinite;
-  transition: opacity 0.6s ease;
+  animation: md-float-glow 4.5s ease-in-out infinite;
+  transition: opacity 0.5s ease;
 }
 
 .prompt-glow-hidden {
@@ -830,24 +1067,18 @@ html {
   animation-play-state: paused;
 }
 
-/* The working canvas is flat. The old dotted grid read as "whiteboard/sketch/playground" and
-   undercut the enterprise feel — none of our reference apps (Linear, Claude, …) texture the
-   working surface. Kept as a no-op class so existing callers don't need to change. */
 .dotted-bg {
-  background-image: none;
+  background-image: radial-gradient(circle, rgba(212, 160, 23, 0.18) 1.25px, transparent 1.25px);
+  background-size: 24px 24px;
 }
 
-/* Press feedback: subtle scale-down on :active so pressable elements feel like they're listening.
-   Use on buttons/triggers that are clicked occasionally (not high-frequency nav). */
+/* Tactile Material press feedback */
 .press {
-  transition: transform 140ms var(--ease-out-strong);
+  transition: transform 160ms var(--ease-out-strong), box-shadow 160ms var(--ease-out-strong);
 }
 .press:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
-/* :active applies to ancestors too, so pressing a nested control (e.g. a card's overflow menu)
-   would otherwise animate the whole card as if the card itself had been clicked. Mark such
-   subtrees `press-exempt` to opt them out. */
 .press:has(.press-exempt:active) {
   transform: none;
 }
@@ -860,28 +1091,23 @@ html {
   }
 }
 
-/* Kumo Select: use text-sm consistently for trigger and dropdown options.
-   The trigger can be overridden via className, but the dropdown options have
-   hardcoded text-base with no override mechanism — this global rule fixes it. */
 [role="listbox"] [role="option"] {
-  font-size: 0.875rem !important; /* text-sm: 14px */
+  font-size: 0.875rem !important;
   line-height: 1.25rem !important;
 }
 
-/* Prevent body scroll on desktop home page (two-column layout) */
 @media (min-width: 1024px) {
   body:has(.home-layout) {
     overflow-y: hidden;
   }
 }
 
-/* Keep the app header from sitting above modal backdrops without depending on
-   Kumo's internal backdrop class names. */
 body:has([role="dialog"], [role="alertdialog"]) .app-header {
   z-index: 0;
 }
 
-/* Kumo applies Tooltip className to its trigger, so target this richer popup by its content. */
 .kumo-tooltip-popup:has([data-skill-tooltip]) {
-  border-radius: 10px;
+  border-radius: 14px;
+  border-color: var(--color-md-gold);
+  box-shadow: var(--md-elev-3);
 }

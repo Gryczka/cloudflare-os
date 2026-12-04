@@ -88,26 +88,32 @@ export default function LoginPage({ rpcStub, onLoginSuccess }: LoginPageProps) {
 
   return (
     <div className="relative flex h-full min-h-0 flex-col items-center justify-start overflow-y-auto bg-kumo-base px-4 py-8">
-      {/* Dot grid — fades from top to bottom */}
+      {/* Molten gold top ribbon */}
+      <div aria-hidden="true" className="md-gold-ribbon fixed inset-x-0 top-0 z-20 h-1.5" />
+      {/* Gold dot grid — fades from top to bottom */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: 'radial-gradient(circle, var(--color-kumo-line) 1px, transparent 1px)',
+          backgroundImage: 'radial-gradient(circle, rgba(212, 160, 23, 0.34) 1.4px, transparent 1.4px)',
           backgroundSize: '24px 24px',
-          maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 70%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 70%)',
+          maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 78%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 78%)',
         }}
       />
 
-      <div className="relative my-auto w-full max-w-sm">
+      <div className="md-auth-card relative my-auto w-full max-w-md p-8">
+        <div aria-hidden="true" className="md-gold-ribbon absolute inset-x-0 top-0 h-1.5" />
         {/* Logo */}
-        <div className="flex flex-col items-center mb-8">
-          <SiteLogo size={40} className="mb-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center bg-kumo-brand mb-3">
-              <Hexagon size={20} className="text-white" weight="bold" />
+        <div className="flex flex-col items-center mb-7">
+          <SiteLogo size={48} className="mb-3">
+            <div className="md-crest w-14 h-14 rounded-2xl flex items-center justify-center mb-3.5">
+              <Hexagon size={28} className="text-[#ffd700] drop-shadow-[0_0_8px_rgba(255,215,0,0.65)]" weight="fill" />
             </div>
           </SiteLogo>
-          <h1 className="text-xl font-semibold text-kumo-default">{siteName}</h1>
+          <span className="md-gold-badge mb-2 rounded-full px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em]">
+            Emerald &amp; Gold Material
+          </span>
+          <h1 className="md-hero-title text-2xl font-extrabold tracking-tight">{siteName}</h1>
           <p className="text-sm text-kumo-subtle mt-1">Sign in to your account</p>
         </div>
 
@@ -146,7 +152,7 @@ export default function LoginPage({ rpcStub, onLoginSuccess }: LoginPageProps) {
                 variant="primary"
                 disabled={!username || !password}
                 loading={loading}
-                className="w-full justify-center"
+                className="md-fab w-full justify-center !rounded-full !h-11 font-bold tracking-wide"
               >
                 Sign in
               </Button>
@@ -157,7 +163,7 @@ export default function LoginPage({ rpcStub, onLoginSuccess }: LoginPageProps) {
               <Link
                 to="/signup"
                 search={deviceSessionSearch(window.location.search)}
-                className="text-kumo-brand hover:underline font-medium"
+                className="text-kumo-brand hover:underline font-semibold"
               >
                 Create one
               </Link>

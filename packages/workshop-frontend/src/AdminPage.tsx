@@ -20,14 +20,14 @@ import { RestrictedWebFetchCard } from './features/web-fetch/RestrictedWebFetchC
 import { isAdminTab, resolveAdminTab } from './adminTab'
 import { logRpcFailure } from './rpcErrors'
 
-// Preset accent colors offered in the Theme section ('' = default brand).
+// Preset accent colors offered in the Theme section ('' = default Royal Emerald brand).
 const ACCENT_PRESETS: { label: string; value: string }[] = [
-  { label: 'Default', value: '' },
-  { label: 'Blue', value: '#3b82f6' },
-  { label: 'Green', value: '#16a34a' },
-  { label: 'Purple', value: '#7c3aed' },
-  { label: 'Pink', value: '#db2777' },
-  { label: 'Teal', value: '#0d9488' },
+  { label: 'Emerald (Default)', value: '' },
+  { label: 'Royal Gold', value: '#d4a017' },
+  { label: 'Jade', value: '#00a854' },
+  { label: 'Forest', value: '#1b5e20' },
+  { label: 'Teal', value: '#00897b' },
+  { label: 'Amber Gold', value: '#f5b800' },
 ]
 
 // Swatch background per banner color, matching AnnouncementBanner's accent styles.

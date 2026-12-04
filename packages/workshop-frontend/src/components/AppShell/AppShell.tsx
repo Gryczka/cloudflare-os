@@ -107,7 +107,10 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }, [])
 
   return (
-    <div className="flex h-full min-h-0 w-full overflow-hidden bg-kumo-base">
+    <div className="relative flex h-full min-h-0 w-full flex-col overflow-hidden bg-kumo-base">
+      {/* Signature molten-gold Material Design shimmer ribbon across the top edge */}
+      <div aria-hidden="true" className="md-gold-ribbon h-1 w-full shrink-0" />
+      <div className="flex min-h-0 flex-1 w-full overflow-hidden">
       {/* Desktop sidebar — hidden on mobile in favor of the drawer. */}
       <div className="hidden h-full md:flex">
         <Sidebar collapsed={collapsed} onToggleCollapsed={toggleCollapsed} />
@@ -117,7 +120,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {mobileOpen && (
         <>
           <div
-            className="fixed inset-0 z-40 bg-black/30 backdrop-blur-[1px] md:hidden"
+            className="fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px] md:hidden"
             onClick={() => setMobileOpen(false)}
             aria-hidden="true"
           />
@@ -140,34 +143,34 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         inert={mobileOpen ? true : undefined}
         aria-hidden={mobileOpen ? true : undefined}
       >
-        {/* Top bar. Same height as the sidebar's brand row (h-14) so they read as one continuous
-            chrome strip across the top. Mostly empty — carries the mobile hamburger on the left,
-            any admin TopBarNotice centered, and the reconnecting chip on the right. */}
-        <div className="relative flex h-14 shrink-0 items-center justify-between border-b border-kumo-line bg-kumo-base px-3">
+        {/* Material Design Elevated Top App Bar */}
+        <div className="md-app-bar relative z-10 flex h-14 shrink-0 items-center justify-between px-4">
           <button
             type="button"
             ref={menuButtonRef}
             onClick={() => setMobileOpen((o) => !o)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="flex h-11 w-11 items-center justify-center rounded-md text-kumo-default transition-colors hover:bg-kumo-tint md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/15 md:hidden"
           >
-            {mobileOpen ? <X size={16} /> : <List size={16} />}
+            {mobileOpen ? <X size={18} /> : <List size={18} />}
           </button>
           <TopBarNotice />
-          {/* `ml-auto` rather than the container's `justify-between`: on desktop the hamburger is
-              hidden, leaving this the only in-flow child, which `justify-between` would park on the
-              left. */}
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-2.5">
             {connectionLost && <ReconnectingChip />}
+            <span className="hidden items-center gap-1.5 rounded-full border border-[#ffd700]/70 bg-black/20 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#ffe57f] shadow-sm sm:inline-flex">
+              <span className="h-2 w-2 rounded-full bg-[#ffd700] shadow-[0_0_8px_#ffd700]" />
+              Emerald &amp; Gold Material
+            </span>
             <span aria-hidden="true" className="h-11 w-11 md:hidden" />
           </div>
         </div>
 
-        {/* Routed content. Flat enterprise canvas — no texture. */}
+        {/* Routed content */}
         <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
       </div>
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      </div>
     </div>
   )
 }

@@ -798,12 +798,10 @@ export const ChatComposer = ({
         onDiscard={onDiscardConsoleLogs}
       />
 
-      {/* Prompt card. Brighter than the page surface (kumo-control vs kumo-base) and gently lifted
-          with a soft neutral shadow so the composer reads as a distinct surface instead of blending
-          into the canvas; the lift intensifies a touch on focus. */}
+      {/* Material Design 3 Elevated Prompt Card with Emerald & Gold glow */}
       <div
         ref={promptCardRef}
-        className="relative overflow-visible rounded-2xl bg-kumo-control shadow-md ring ring-kumo-hairline shadow-black/4 transition-shadow duration-150 ease-out focus-within:shadow-lg"
+        className="md-composer relative overflow-visible"
         onDragEnter={handleAttachmentDragEnter}
         onDragOver={handleAttachmentDragOver}
         onDragLeave={handleAttachmentDragLeave}
@@ -1155,7 +1153,7 @@ export const ChatComposer = ({
                   onClick={submitMessage}
                   disabled={!canSend && !canSteer}
                   tone="primary"
-                  className="!h-10 !w-10 disabled:cursor-not-allowed disabled:opacity-30 sm:!h-8 sm:!w-8"
+                  className="md-fab !h-10 !w-10 !rounded-full disabled:cursor-not-allowed disabled:opacity-35 sm:!h-9 sm:!w-9"
                   aria-label="Send message"
                 >
                   {/* Arrow-up icon */}
